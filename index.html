@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEEDY風ミニゲーム</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #0f0f14;
+    color: #fff;
+  }
+  .app {
+    max-width: 420px;
+    margin: auto;
+    padding: 16px;
+  }
+  .status {
+    background: #1b1b26;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .log {
+    background: #15151d;
+    padding: 12px;
+    border-radius: 10px;
+    height: 180px;
+    overflow-y: auto;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  button {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #ff5fa2;
+    color: #000;
+  }
+  button.alt {
+    background: #5fd3ff;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h2>📱 配信者育成（ニディガ風）</h2>
+
+  <div class="status" id="status"></div>
+
+  <div class="log" id="log"></div>
+
+  <button onclick="stream()">📡 配信する</button>
+  <button class="alt" onclick="rest()">🛌 休む</button>
+</div>
+
+<script>
+let day = 1;
+let followers = 100;
+let mental = 80;
+
+const statusEl = document.getElementById("status");
+const logEl = document.getElementById("log");
+
+function updateStatus() {
+  statusEl.innerHTML = `
+    Day ${day}<br>
+    フォロワー：${followers}<br>
+    メンタル：${mental}
+  `;
+}
+
+function addLog(text) {
+  logEl.innerHTML += text + "<br>";
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function stream() {
+  day++;
+  followers += Math.floor(Math.random() * 50 + 20);
+  mental -= Math.floor(Math.random() * 15 + 5);
+
+  addLog("📡 配信した！コメントが流れていく…");
+  checkState();
+}
+
+function rest() {
+  day++;
+  mental += Math.floor(Math.random() * 20 + 10);
+  if (mental > 100) mental = 100;
+
+  addLog("🛌 今日は休んだ。少し落ち着いた。");
+  checkState();
+}
+
+function checkState() {
+  if (mental <= 20) {
+    addLog("⚠️ 少し疲れているみたいだ…");
+  }
+
+  if (followers >= 500) {
+    addLog("🎉 フォロワーが増えてきた！エンディング到達！");
+    disableButtons();
+  }
+
+  if (day > 10) {
+    addLog("📅 時間が経った。ここで一区切り。");
+    disableButtons();
+  }
+
+  updateStatus();
+}
+
+function disableButtons() {
+  document.querySelectorAll("button").forEach(b => b.disabled = true);
+}
+
+updateStatus();
+addLog("ゲーム開始。最初の一日だ。");
+</script>
+
+</body>
+</html>
